@@ -6,6 +6,8 @@ safety checks enforced in code rather than trusted to a model.
 
 Built on [OpenClaw](https://docs.openclaw.ai) with local Ollama inference.
 
+> **About this repo:** this is the real setup I built and operate for my own small e-commerce business, sanitized for publication — credentials, business data, and private memory removed. The structure is the artifact; the names are the ones the agents actually use.
+
 ---
 
 ## Why this exists
@@ -227,4 +229,13 @@ node scripts/sanitize-config.mjs ~/.openclaw/openclaw.json > config/openclaw.exa
 
 ## License
 
-See [`LICENSE`](LICENSE).
+See [`LICENSE`](LICENSE) — MIT.
+
+### Third-party material
+
+Skills under `agents/*/skills/` and `skills/legacy/` are bundled for reference and were written by
+other authors (installed from ClawHub and the wider skill ecosystem). They retain their original
+licenses; the MIT license above covers the files authored for this repository (`scripts/`,
+`docs/`, `agents/*/*.md`, `config/`, `ops/`, `examples/`).
+
+Questions about the third-party skills should go to their original authors.
