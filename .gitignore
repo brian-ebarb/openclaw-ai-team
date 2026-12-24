@@ -1,0 +1,73 @@
+# --- Credentials & secrets (never commit) ---
+.env
+.env.*
+!.env.example
+openclaw.json
+openclaw.json.bak*
+openclaw.json.pre-*
+openclaw.json.last-good
+*.pem
+*.key
+*.p12
+secrets/
+.credentials/
+.clawhub/
+.pi/
+
+# --- Runtime state / sessions / transcripts ---
+state/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+logs/
+*.log
+
+# --- Private agent memory & reflection ---
+memory/
+**/memory/
+DREAMS.md
+dream-diary*
+diary-entry.md
+**/dream-diary*
+APPROVAL_QUEUE/
+**/APPROVAL_QUEUE/
+research/
+**/research/
+intel-backup/
+intel-items.json
+intel-feed.json
+*-snapshot-*.json
+*-feed-snapshot-*.json
+
+# --- Business data ---
+*.csv
+*.xlsx
+COMPANY/
+PRODUCTS.md
+
+# --- Local scratch / generated media ---
+scratch/
+tmp/
+.tmp-*
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.mp4
+!docs/**/*.png
+
+# --- Build artifacts ---
+node_modules/
+**/node_modules/
+dist/
+build/
+.cache/
+*.tar.gz
+*.tgz
+*.zip
+
+# --- OS noise ---
+.DS_Store
+Thumbs.db
+desktop.ini
