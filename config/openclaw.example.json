@@ -1,0 +1,602 @@
+{
+  "wizard": {
+    "securityAcknowledgedAt": "2026-10-12T21:02:53.205Z",
+    "accessMode": "full",
+    "lastRunAt": "2026-10-13T12:20:15.336Z",
+    "lastRunVersion": "2026.10.2",
+    "lastRunCommand": "doctor",
+    "lastRunMode": "local"
+  },
+  "meta": {
+    "migrations": {
+      "modelPolicyAllowlist": true,
+      "utilityModelSeparation": true
+    },
+    "lastTouchedVersion": "2026.10.2"
+  },
+  "telemetry": {
+    "enabled": false,
+    "consentedAt": "2026-10-12T21:35:54.889Z"
+  },
+  "browser": {
+    "enabled": true,
+    "defaultProfile": "remote",
+    "profiles": {
+      "remote": {
+        "cdpUrl": "http://YOUR-BROWSER-RELAY:9222",
+        "attachOnly": true
+      }
+    },
+    "ssrfPolicy": {
+      "dangerouslyAllowPrivateNetwork": true,
+      "allowedHostnames": [
+        "YOUR-OLLAMA-HOST",
+        "host.docker.internal",
+        "localhost"
+      ]
+    }
+  },
+  "models": {
+    "mode": "replace",
+    "providers": {
+      "ollama-remote": {
+        "baseUrl": "http://YOUR-OLLAMA-HOST:11434",
+        "apiKey": "${YOUR_API_KEY}",
+        "api": "ollama",
+        "models": [
+          {
+            "id": "your-orchestrator-model",
+            "name": "Orchestrator Model",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0.15,
+              "output": 0.6,
+              "cacheRead": 0.003,
+              "cacheWrite": 0.003
+            },
+            "contextWindow": 1048576,
+            "maxTokens": 393216,
+            "params": {
+              "num_ctx": 1048576
+            }
+          }
+        ],
+        "timeoutSeconds": 600
+      },
+      "ollama": {
+        "baseUrl": "http://host.docker.internal:11434",
+        "apiKey": "${YOUR_API_KEY}",
+        "api": "ollama",
+        "models": [
+          {
+            "id": "your-research-model",
+            "name": "Research Model",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 1.4,
+              "output": 4.4,
+              "cacheRead": 0.26,
+              "cacheWrite": 0.26
+            },
+            "contextWindow": 1048576,
+            "maxTokens": 131072,
+            "params": {
+              "num_ctx": 1048576
+            }
+          },
+          {
+            "id": "your-marketing-model",
+            "name": "Marketing Model",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0.15,
+              "output": 0.5,
+              "cacheRead": 0.03,
+              "cacheWrite": 0.03
+            },
+            "contextWindow": 1048576,
+            "maxTokens": 131072,
+            "params": {
+              "num_ctx": 1048576
+            }
+          },
+          {
+            "id": "your-engineering-model",
+            "name": "Engineering Model",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0.15,
+              "output": 0.6,
+              "cacheRead": 0.003,
+              "cacheWrite": 0.003
+            },
+            "contextWindow": 1048576,
+            "maxTokens": 393216,
+            "params": {
+              "num_ctx": 1048576
+            }
+          },
+          {
+            "id": "your-local-worker-model",
+            "name": "Local Worker",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 262144,
+            "maxTokens": 32768,
+            "params": {
+              "num_ctx": 262144
+            }
+          },
+          {
+            "id": "your-decision-model",
+            "name": "Decision Model",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 262144,
+            "maxTokens": 32768,
+            "params": {
+              "num_ctx": 262144
+            }
+          }
+        ],
+        "timeoutSeconds": 600
+      }
+    }
+  },
+  "auth": {
+    "profiles": {
+      "ollama:manual": {
+        "provider": "ollama",
+        "mode": "api_key"
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "your-local-worker-model"
+      },
+      "timeoutSeconds": 900,
+      "skipBootstrap": true,
+      "userTimezone": "America/Chicago",
+      "bootstrapMaxChars": 30000,
+      "bootstrapTotalMaxChars": 200000,
+      "compaction": {
+        "memoryFlush": {
+          "enabled": true,
+          "softThresholdTokens": 40000
+        }
+      },
+      "maxConcurrent": 3,
+      "subagents": {
+        "runTimeoutSeconds": 1800,
+        "announceTimeoutMs": 600000
+      },
+      "sandbox": {
+        "mode": "off"
+      },
+      "systemAgent": {
+        "agentId": "bob"
+      },
+      "authInheritance": {
+        "agentId": "bob"
+      }
+    },
+    "ownership": "explicit",
+    "entries": {
+      "bob": {
+        "workspace": "~/.openclaw/workspace",
+        "model": "ollama-remote/your-orchestrator-model",
+        "tools": {
+          "exec": {
+            "host": "gateway",
+            "security": "full"
+          }
+        },
+        "heartbeat": {
+          "every": "60m",
+          "prompt": "Read AGENTS.md, then read your control state in monitor scratch (openclaw automations scratch <BOB_JOB_ID>). There is no HEARTBEAT.md file (retired 2026.10.2). If STATUS is IDLE, check for pending work. If WAITING, check on delegated tasks \u2014 read the department heads' control state (see heartbeat-format skill for job ids) and nudge if needed. Execute one action, save state. If nothing to do: NO_ACTION.",
+          "target": "owner"
+        },
+        "identity": {
+          "name": "Bob Sello",
+          "theme": "COO, the Company. The owner's most trusted operator."
+        },
+        "groupChat": {
+          "mentionPatterns": [
+            "@bob",
+            "@coo",
+            "@Bob"
+          ]
+        },
+        "tts": {
+          "providers": {
+            "tts-local-cli": {
+              "env": {
+                "PIPER_VOICE": "/home/node/.openclaw/tts/voices/en_US-joe-medium.onnx"
+              }
+            }
+          }
+        }
+      },
+      "paul": {
+        "workspace": "~/.openclaw/workspace-paul",
+        "model": "ollama/your-engineering-model",
+        "identity": {
+          "name": "Paul Pythonmaker",
+          "theme": "CTO, the Company. Head of Engineering."
+        },
+        "groupChat": {
+          "mentionPatterns": [
+            "@paul",
+            "@cto",
+            "@Paul"
+          ]
+        },
+        "tools": {
+          "exec": {
+            "host": "gateway",
+            "security": "full"
+          }
+        },
+        "heartbeat": {},
+        "tts": {
+          "providers": {
+            "tts-local-cli": {
+              "env": {
+                "PIPER_VOICE": "/home/node/.openclaw/tts/voices/en_US-ryan-medium.onnx"
+              }
+            }
+          }
+        }
+      },
+      "rita": {
+        "workspace": "~/.openclaw/workspace-rita",
+        "model": "ollama/your-research-model",
+        "identity": {
+          "name": "Rita Researcher",
+          "theme": "CDO, the Company. Head of Data & Research."
+        },
+        "groupChat": {
+          "mentionPatterns": [
+            "@rita",
+            "@cdo",
+            "@Rita"
+          ]
+        },
+        "heartbeat": {},
+        "tts": {
+          "providers": {
+            "tts-local-cli": {
+              "env": {
+                "PIPER_VOICE": "/home/node/.openclaw/tts/voices/en_US-amy-medium.onnx"
+              }
+            }
+          }
+        }
+      },
+      "michael": {
+        "workspace": "~/.openclaw/workspace-michael",
+        "model": "ollama/your-marketing-model",
+        "identity": {
+          "name": "Michael Marketmaker",
+          "theme": "CMO, the Company. Head of Marketing."
+        },
+        "groupChat": {
+          "mentionPatterns": [
+            "@michael",
+            "@cmo",
+            "@Michael"
+          ]
+        },
+        "heartbeat": {},
+        "tts": {
+          "providers": {
+            "tts-local-cli": {
+              "env": {
+                "PIPER_VOICE": "/home/node/.openclaw/tts/voices/en_US-john-medium.onnx"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "tools": {
+    "profile": "full",
+    "sessions": {
+      "visibility": "all"
+    },
+    "agentToAgent": {
+      "enabled": true,
+      "allow": [
+        "bob",
+        "paul",
+        "rita",
+        "michael"
+      ]
+    },
+    "exec": {
+      "host": "gateway",
+      "security": "full",
+      "pathPrepend": [
+        "/home/node/.openclaw/bin"
+      ]
+    }
+  },
+  "bindings": [
+    {
+      "agentId": "bob",
+      "match": {
+        "channel": "discord",
+        "guildId": "YOUR_DISCORD_GUILD_ID"
+      }
+    }
+  ],
+  "messages": {
+    "ackReactionScope": "group-mentions",
+    "groupChat": {
+      "visibleReplies": "message_tool"
+    }
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerAllowFrom": [
+      "discord:YOUR_DISCORD_USER_ID"
+    ]
+  },
+  "approvals": {
+    "exec": {
+      "enabled": false
+    }
+  },
+  "session": {},
+  "hooks": {
+    "defaultSessionKey": "bob"
+  },
+  "channels": {
+    "discord": {
+      "enabled": false,
+      "token": {
+        "source": "store",
+        "provider": "default",
+        "id": "DISCORD_BOT_TOKEN"
+      },
+      "groupPolicy": "allowlist",
+      "streaming": {
+        "mode": "off"
+      },
+      "guilds": {
+        "YOUR_DISCORD_GUILD_ID": {}
+      }
+    }
+  },
+  "gateway": {
+    "mode": "local",
+    "controlUi": {},
+    "reload": {
+      "mode": "hybrid"
+    },
+    "bind": "lan"
+  },
+  "plugins": {
+    "entries": {
+      "brave": {
+        "enabled": true,
+        "config": {
+          "webSearch": {
+            "apiKey": {
+              "source": "store",
+              "provider": "default",
+              "id": "BRAVE_API_KEY"
+            }
+          }
+        }
+      },
+      "ollama": {
+        "enabled": true
+      },
+      "browser": {
+        "enabled": true
+      },
+      "memory-core": {
+        "enabled": true,
+        "config": {
+          "dreaming": {
+            "enabled": true,
+            "frequency": "0 3 * * *",
+            "timezone": "America/Chicago",
+            "storage": {
+              "mode": "separate"
+            }
+          }
+        }
+      },
+      "active-memory": {
+        "enabled": true
+      },
+      "anthropic": {
+        "config": {
+          "sessionCatalog": {
+            "enabled": false
+          }
+        }
+      },
+      "codex": {
+        "config": {
+          "sessionCatalog": {
+            "enabled": false
+          }
+        }
+      },
+      "discord": {
+        "enabled": true
+      },
+      "device-pair": {
+        "config": {
+          "publicUrl": "ws://YOUR-HOST-LAN-IP:18789"
+        }
+      }
+    }
+  },
+  "talk": {
+    "agentId": "bob",
+    "realtime": {
+      "mode": "stt-tts"
+    },
+    "provider": "tts-local-cli"
+  },
+  "skills": {
+    "entries": {
+      "1password": {
+        "enabled": false
+      },
+      "blogwatcher": {
+        "enabled": false
+      },
+      "blucli": {
+        "enabled": false
+      },
+      "camsnap": {
+        "enabled": false
+      },
+      "coding-agent": {
+        "enabled": false
+      },
+      "eightctl": {
+        "enabled": false
+      },
+      "gemini": {
+        "enabled": false
+      },
+      "gh-issues": {
+        "enabled": false
+      },
+      "gifgrep": {
+        "enabled": false
+      },
+      "github": {
+        "enabled": false
+      },
+      "gog": {
+        "enabled": false
+      },
+      "goplaces": {
+        "enabled": false
+      },
+      "himalaya": {
+        "enabled": false
+      },
+      "mcporter": {
+        "enabled": false
+      },
+      "model-usage": {
+        "enabled": false
+      },
+      "nano-pdf": {
+        "enabled": false
+      },
+      "obsidian": {
+        "enabled": false
+      },
+      "openai-whisper": {
+        "enabled": false
+      },
+      "openai-whisper-api": {
+        "enabled": false
+      },
+      "openhue": {
+        "enabled": false
+      },
+      "oracle": {
+        "enabled": false
+      },
+      "ordercli": {
+        "enabled": false
+      },
+      "sag": {
+        "enabled": false
+      },
+      "sherpa-onnx-tts": {
+        "enabled": false
+      },
+      "songsee": {
+        "enabled": false
+      },
+      "sonoscli": {
+        "enabled": false
+      },
+      "spotify-player": {
+        "enabled": false
+      },
+      "summarize": {
+        "enabled": false
+      },
+      "tmux": {
+        "enabled": false
+      },
+      "trello": {
+        "enabled": false
+      },
+      "xurl": {
+        "enabled": false
+      },
+      "self-reflection": {
+        "enabled": false
+      }
+    },
+    "load": {
+      "extraDirs": [
+        "/home/node/.openclaw/workspace/skills"
+      ]
+    }
+  },
+  "tts": {
+    "provider": "tts-local-cli",
+    "providers": {
+      "tts-local-cli": {
+        "command": "/home/node/.openclaw/tts/bin/piper-tts.sh",
+        "args": [
+          "{{OutputPath}}",
+          "{{Text}}"
+        ],
+        "outputFormat": "wav",
+        "timeoutMs": 120000
+      }
+    }
+  },
+  "attachments": {
+    "ttlHours": 168
+  }
+}
