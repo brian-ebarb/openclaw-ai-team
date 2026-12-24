@@ -1,0 +1,14 @@
+name: docs link check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  relative-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify relative Markdown links resolve
+        run: python3 scripts/check-links.py

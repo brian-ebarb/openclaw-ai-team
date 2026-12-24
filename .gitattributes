@@ -1,0 +1,10 @@
+# Mark documentation and bundled third-party skills so GitHub's language bar
+# reflects the code this repository actually owns (scripts/*.mjs).
+*.md                           linguist-documentation
+docs/**                        linguist-documentation
+examples/**                    linguist-documentation
+agents/*/skills/**             linguist-vendored
+skills/legacy/**               linguist-vendored
+skills/shared/youtube-transcript/**  linguist-vendored
+agents/paul/skills/ui-ux-pro-max/data/**     linguist-vendored
+agents/paul/skills/ui-ux-pro-max/assets/**   linguist-vendored
