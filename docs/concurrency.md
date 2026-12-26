@@ -21,8 +21,9 @@ shared memory.
 STATUS: AVAILABLE | IN_USE
 LOCKED_BY: <agent-id>
 LOCKED_AT: <timestamp>
+REQUEST_LOCK: none | <reqId> @ <ISO>   # written by the inference proxy, not by agents
 LAST_SUBAGENT_COMPLETED: <timestamp>
-MODEL_STATE: warm | cold
+MODEL_STATE: warm | cold | busy
 NOTE: <free text>
 ```
 
@@ -68,3 +69,12 @@ pseudocode — does not justify a cloud round trip. The local worker handles tho
 handle open-ended reasoning where a large context window is the actual requirement.
 
 The lane split is documented in `skills/subagent-spawn-pattern/SKILL.md`.
+
+## When a cloud model fails over to the local one
+
+The single-GPU rule above is enforced by agents reading the board before they spawn. A model
+fallback is not a spawn: the request lands on the local endpoint from inside a running turn,
+with no board read at all. Locking inference **at the endpoint** — a small proxy that acquires
+`REQUEST_LOCK` and serializes requests — is documented in
+[`local-failover.md`](local-failover.md). `STATUS` keeps its job (spawn coordination); the proxy
+uses its own field, so the two never deadlock.

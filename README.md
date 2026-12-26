@@ -104,6 +104,7 @@ These are the parts a hiring manager should skim first:
 | **[`docs/lessons-learned.md`](docs/lessons-learned.md)** | **Start here.** Every real failure this system produced, and the rule it forced. Shows engineering judgment rather than tool familiarity. |
 | [`docs/delegation-model.md`](docs/delegation-model.md) | Role boundaries, the output-type routing test, and why phase gates are manual. |
 | [`docs/concurrency.md`](docs/concurrency.md) | Single-GPU serialization, the board-lock protocol, and the zombie process rules. |
+| [`docs/local-failover.md`](docs/local-failover.md) | When a cloud model hits a limit, how every agent fails over to the local worker — and where the lock belongs if it contends. |
 | [`docs/control-state.md`](docs/control-state.md) | How agent status survived the retirement of the workspace heartbeat file. |
 | [`docs/decision-model.md`](docs/decision-model.md) | Cheap non-autoregressive decision scoring, and the hardened gate that keeps safety deterministic. |
 
@@ -244,4 +245,4 @@ Questions about the third-party skills should go to their original authors.
 
 Everything here is MIT-licensed and free to adapt. If the architecture notes or failure write-ups saved you some trial and error, you can leave a tip:
 
-- **BTC:** bc1q305mym0v0dc0fhxlhlrsxd75m6ux9a9czv2we5
+- **BTC:** `bc1q305mym0v0dc0fhxlhlrsxd75m6ux9a9czv2we5`
