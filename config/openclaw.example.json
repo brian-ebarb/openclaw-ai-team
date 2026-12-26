@@ -215,7 +215,7 @@
     "entries": {
       "bob": {
         "workspace": "~/.openclaw/workspace",
-        "model": "ollama-remote/your-orchestrator-model",
+        "model": { "primary": "ollama-remote/your-orchestrator-model", "fallbacks": ["ollama/your-local-worker-model"] },
         "tools": {
           "exec": {
             "host": "gateway",
@@ -250,7 +250,7 @@
       },
       "paul": {
         "workspace": "~/.openclaw/workspace-paul",
-        "model": "ollama/your-engineering-model",
+        "model": { "primary": "ollama/your-engineering-model", "fallbacks": ["ollama/your-local-worker-model"] },
         "identity": {
           "name": "Paul Pythonmaker",
           "theme": "CTO, the Company. Head of Engineering."
@@ -281,7 +281,7 @@
       },
       "rita": {
         "workspace": "~/.openclaw/workspace-rita",
-        "model": "ollama/your-research-model",
+        "model": { "primary": "ollama/your-research-model", "fallbacks": ["ollama/your-local-worker-model"] },
         "identity": {
           "name": "Rita Researcher",
           "theme": "CDO, the Company. Head of Data & Research."
@@ -306,7 +306,7 @@
       },
       "michael": {
         "workspace": "~/.openclaw/workspace-michael",
-        "model": "ollama/your-marketing-model",
+        "model": { "primary": "ollama/your-marketing-model", "fallbacks": ["ollama/your-local-worker-model"] },
         "identity": {
           "name": "Michael Marketmaker",
           "theme": "CMO, the Company. Head of Marketing."
