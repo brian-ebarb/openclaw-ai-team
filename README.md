@@ -239,3 +239,9 @@ licenses; the MIT license above covers the files authored for this repository (`
 `docs/`, `agents/*/*.md`, `config/`, `ops/`, `examples/`).
 
 Questions about the third-party skills should go to their original authors.
+
+## Support
+
+Everything here is MIT-licensed and free to adapt. If the architecture notes or failure write-ups saved you some trial and error, you can leave a tip:
+
+- **BTC:** bc1q305mym0v0dc0fhxlhlrsxd75m6ux9a9czv2we5
