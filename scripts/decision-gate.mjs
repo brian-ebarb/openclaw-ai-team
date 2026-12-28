@@ -21,8 +21,9 @@
 // NEVER returns APPROVE on a failed/absent decision-model call.
 
 import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
-const HELPER = process.env.DECISION_HELPER || '/home/node/.openclaw/workspace/scripts/decision-decide.mjs';
+const HELPER = process.env.DECISION_HELPER || fileURLToPath(new URL('./decision-decide.mjs', import.meta.url));
 const APPROVE_AT = Number(process.env.DECISION_APPROVE_AT || 0.5);        // go/no-go threshold
 const EVIDENCE_AT = Number(process.env.DECISION_EVIDENCE_AT || 0.5);      // sufficient-evidence threshold
 const DECISION_KEY = process.env.DECISION_KEY || null;          // key of the go/no-go question
