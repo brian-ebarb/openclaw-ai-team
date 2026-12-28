@@ -11,6 +11,18 @@ produces without exposing business data.
 | `sample-delegation-brief.md` | How work is specified to a department head |
 | `sample-verification-log.md` | What "verified" looks like when it is recorded, not claimed |
 
+## Running the decision-gate demo
+
+`decision-gate-demo.mjs` runs the hardened gate (`scripts/decision-gate.mjs`) through four
+scenarios — deterministic block, approval, escalate-on-insufficient-evidence, and fail-closed
+fallback — with a temporary fake decision helper. No model, no network:
+
+```bash
+node examples/decision-gate-demo.mjs
+```
+
+It prints a results table and exits 0 only when all four outcomes match expectation.
+
 ## What must NOT go here
 
 - Customer names, contact details, or account identifiers
