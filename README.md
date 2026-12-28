@@ -108,6 +108,8 @@ These are the parts a hiring manager should skim first:
 | [`docs/control-state.md`](docs/control-state.md) | How agent status survived the retirement of the workspace heartbeat file. |
 | [`docs/decision-model.md`](docs/decision-model.md) | Cheap non-autoregressive decision scoring, and the hardened gate that keeps safety deterministic. |
 
+Architecture decisions: [`docs/adr/`](docs/adr/).
+
 ---
 
 ## Repository layout
@@ -115,7 +117,10 @@ These are the parts a hiring manager should skim first:
 ```
 openclaw-ai-team/
 ├── README.md                     # this file
+├── CHANGELOG.md                  # release history
 ├── docs/                         # architecture and reasoning
+│   ├── adr/                      # architecture decision records
+│   │   └── README.md
 │   ├── architecture.md
 │   ├── delegation-model.md
 │   ├── concurrency.md
@@ -137,12 +142,17 @@ openclaw-ai-team/
 ├── scripts/
 │   ├── decision-decide.mjs       # decision-model client
 │   ├── decision-gate.mjs         # hardened safety gate
-│   └── sanitize-config.mjs       # strips credentials from config
+│   ├── sanitize-config.mjs       # strips credentials from config
+│   └── check-links.py            # Markdown link checker (CI)
+├── tests/                        # node:test suites for the scripts
+├── .github/workflows/
+│   └── ci.yml                    # tests + link check on push/PR
 ├── ops/
 │   ├── GPU_BOARD.md              # concurrency lock (single GPU)
 │   ├── STATUS_BOARD.md           # cross-agent status
 │   └── ACCOUNTABILITY.md         # stall and escalation rules
 └── examples/                     # redacted sample outputs
+    └── decision-gate-demo.mjs    # no-model gate demo (node examples/decision-gate-demo.mjs)
 ```
 
 ---
@@ -230,7 +240,10 @@ node scripts/sanitize-config.mjs ~/.openclaw/openclaw.json > config/openclaw.exa
 
 ## License
 
-See [`LICENSE`](LICENSE) — MIT.
+See [`LICENSE`](LICENSE) — MIT. Release history: [`CHANGELOG.md`](CHANGELOG.md).
+
+**Companion repo:** this repo is the operating model; the dashboard implementation is
+<https://github.com/brian-ebarb/openclaw-dashboard>.
 
 ### Third-party material
 
